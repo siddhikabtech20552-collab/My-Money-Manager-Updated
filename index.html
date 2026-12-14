@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Money Manager</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">
+    Skip to main content
+</a>
+
+<!-- HEADER -->
+<header class="top-header">
+    <button
+    type="button"
+    id="menuToggle"
+    class="menu-toggle"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+>
+    ☰
+</button>
+    <h1>💰 My Money Manager</h1>
+      <p>Your Personal Finance Dashboard</p>
+       <button id="themeToggle" class="theme-toggle" type="button">
+    🌙 Dark Mode
+</button>
+</header>
+
+<!-- MAIN APP LAYOUT -->
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+        <h2>MENU</h2>
+
+        <nav>
+            <a href="#dashboard">🏠 Dashboard</a>
+            <a href="#income-section">💵 Income</a>
+            <a href="#expense-section">🛒 Expenses</a>
+            <a href="#owe-section">📤 Money to Give</a>
+            <a href="#receive-section">📥 Money to Receive</a>
+            <a href="#history-section">📋 Transactions</a>
+            <a href="#analytics-section">📊 Analytics</a>
+            <a href="#backup-section">💾 Backup &amp; Restore</a>
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="main-content">
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+
+            <h2>Dashboard Overview</h2>
+            <div class="month-selector">
+
+    <label for="monthFilter">Select Month:</label>
+
+    <input type="month" id="monthFilter">
+
+</div>
+
+<section id="calendar-section" class="form-section">
+
+    <h2>Monthly Calendar</h2>
+
+    <p class="calendar-description">
+        Select a month to view your income and expenses by date.
+    </p>
+
+    <div id="calendar"></div>
+
+</section>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Total Income</h3>
+                    <p id="income">₹0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Expenses</h3>
+                    <p id="expenses">₹0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Money I Owe</h3>
+                    <p id="owed">₹0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Money to Receive</h3>
+                    <p id="receivable">₹0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Available Balance</h3>
+                    <p id="balance">₹0</p>
+                </div>
+
+                <div class="card">
+    <h3>Daily Spending Limit</h3>
+    <p id="dailyBudget">₹0</p>
+    <small id="dailyBudgetMessage">
+        Your recommended daily spending limit
+    </small>
+</div>
+
+<div class="card">
+    <h3>Today's Spending</h3>
+    <p id="todaySpending">₹0</p>
+    <small id="todaySpendingMessage">
+        Your spending today
+    </small>
+</div>
+
+            </div>
+
+            <h2 style="margin-top: 30px;">Spending Alerts</h2>
+
+            <div id="alertMessage">
+                Welcome to My Money Manager!
+            </div>
+
+        </section>
+
+        <section id="budget-section" class="form-section">
+    <h2>Monthly Budget Planner</h2>
+
+    <p class="calendar-description">
+        Set a spending limit and track your monthly expenses.
+    </p>
+
+    <div class="budget-input-area">
+        <label for="monthlyBudgetInput">Set Your Monthly Budget (₹)</label>
+
+        <div class="budget-input-row">
+            <input
+                type="number"
+                id="monthlyBudgetInput"
+                placeholder="Enter your budget"
+                min="1"
+            >
+
+            <button type="button" id="saveBudgetButton">
+                Save Budget
+            </button>
+        </div>
+    </div>
+
+    <div class="budget-summary">
+        <div class="budget-card">
+            <h3>Monthly Budget</h3>
+            <p id="budgetLimit">₹0</p>
+        </div>
+
+        <div class="budget-card">
+            <h3>Amount Spent</h3>
+            <p id="budgetUsed">₹0</p>
+        </div>
+
+        <div class="budget-card">
+            <h3>Remaining Budget</h3>
+            <p id="budgetRemaining">₹0</p>
+        </div>
+    </div>
+
+    <div class="budget-progress-area">
+        <div class="budget-progress-heading">
+            <span>Budget Usage</span>
+            <span id="budgetPercentage">0%</span>
+        </div>
+
+        <div class="budget-progress-track">
+            <div id="budgetProgress"></div>
+        </div>
+
+        <p id="budgetMessage">
+            Set a budget to start tracking your spending.
+        </p>
+    </div>
+</section>
+
+        <!-- INCOME SECTION -->
+        <section id="income-section" class="form-section">
+            <h2>Add Income</h2>
+            <form id="incomeForm">
+                <input type="number" id="incomeAmount" min="0.01" step="0.01" placeholder="Enter income amount" required>
+                <input type="text" id="incomeNote" placeholder="Income source or description" required>
+                <button type="submit">Add Income</button>
+            </form>
+        </section>
+
+        <section id="history-section" class="form-section">
+
+    <h2>Transaction Management</h2>
+    <button type="button" id="exportCSVButton" class="export-button">
+    ↓ Export Transactions (CSV)
+</button>
+
+<div class="transaction-filters">
+
+    <input
+        type="search"
+        id="transactionSearch"
+        placeholder="Search by name, category, date or amount..."
+    >
+
+    <select id="transactionTypeFilter">
+        <option value="all">All Transactions</option>
+        <option value="income">Income Only</option>
+        <option value="expense">Expenses Only</option>
+    </select>
+
+    <button type="button" id="clearTransactionFilters">
+        Clear Filters
+    </button>
+
+</div>
+
+    <p class="calendar-description">
+        View, edit and delete your income and expenses.
+    </p>
+
+    <div id="transactionList"></div>
+
+</section>
+
+        <!-- EXPENSE SECTION -->
+        <section id="expense-section" class="form-section">
+
+            <h2>Add Expense</h2>
+
+            <form id="expenseForm">
+
+                <input
+    type="text"
+    id="expenseName"
+    placeholder="Expense name"
+    required
+>
+
+<input
+    type="number"
+    id="expenseAmount"
+    min="0.01"
+    step="0.01"
+    placeholder="Enter amount"
+    required
+>
+
+<select id="expenseCategory" required>
+
+                    <option value="">Select Category</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Education">Education</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Other">Other</option>
+
+                </select>
+
+                <input
+                    type="date"
+                    id="expenseDate"
+                    required
+                >
+
+                <button type="submit">Add Expense</button>
+
+            </form>
+
+        </section>
+
+
+        <!-- MONEY TO GIVE SECTION -->
+        <section id="owe-section" class="form-section">
+
+            <h2>Money I Owe Others</h2>
+
+            <form id="oweForm">
+
+                <input
+                    type="text"
+                    id="owePerson"
+                    placeholder="Person's name"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="oweAmount"
+                    placeholder="Amount to repay"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="oweNote"
+                    placeholder="Reason or description"
+                >
+
+                <button type="submit">Add Record</button>
+
+            </form>
+
+            <div id="oweList"></div>
+
+        </section>
+
+
+        <!-- MONEY TO RECEIVE SECTION -->
+        <section id="receive-section" class="form-section">
+
+            <h2>Money Others Owe Me</h2>
+
+            <form id="receiveForm">
+
+                <input
+                    type="text"
+                    id="receivePerson"
+                    placeholder="Person's name"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="receiveAmount"
+                    placeholder="Amount to receive"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="receiveNote"
+                    placeholder="Reason or description"
+                >
+
+                <button type="submit">Add Record</button>
+
+            </form>
+
+            <div id="receiveList"></div>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+        <section id="analytics-section" class="form-section">
+
+    <h2>Expense Analytics</h2>
+
+    <p class="calendar-description">
+        Understand where your money goes and compare your income with expenses.
+    </p>
+
+    <div class="charts-container">
+
+        <div class="chart-card">
+
+            <h3>Expenses by Category</h3>
+
+            <div class="chart-wrapper">
+                <canvas id="expensePieChart"></canvas>
+            </div>
+
+        </div>
+
+        <div class="chart-card">
+
+            <h3>Income vs Expenses</h3>
+
+            <div class="chart-wrapper">
+                <canvas id="incomeExpenseChart"></canvas>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BACKUP AND RESTORE SECTION -->
+
+<section id="backup-section" class="form-section">
+
+    <h2>Backup and Restore</h2>
+
+    <p class="section-description">
+        Keep your financial records safe by downloading backups
+        or restoring previously saved data.
+    </p>
+
+    <div class="backup-card">
+
+        <h3>Download Backup</h3>
+
+        <p>Download all your financial records into a JSON file.</p>
+
+        <button type="button" id="exportBackupButton">
+            Download Backup
+        </button>
+
+    </div>
+
+    <div class="backup-card">
+
+        <h3>Restore Backup</h3>
+
+        <p>Select a previously downloaded backup file.</p>
+
+        <input
+            type="file"
+            id="restoreBackupFile"
+            accept=".json,application/json"
+        >
+
+        <button type="button" id="restoreBackupButton">
+            Restore Data
+        </button>
+
+    </div>
+
+    <p id="backupMessage" role="status" aria-live="polite"></p>
+
+</section>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<!-- Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Our JavaScript File -->
+<script src="script.js"></script>
+
+</body>
+
+</html>

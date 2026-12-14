@@ -1,0 +1,1470 @@
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #263238;
+}
+
+
+/* HEADER */
+
+.top-header {
+    background: #172b4d;
+    color: white;
+    padding: 22px 30px;
+}
+
+.top-header h1 {
+    font-size: 27px;
+    margin-bottom: 6px;
+}
+
+.top-header p {
+    color: #cbd5e1;
+}
+
+
+/* MAIN LAYOUT */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: #ffffff;
+    padding: 25px 15px;
+    border-right: 1px solid #e5e7eb;
+}
+
+.sidebar h2 {
+    font-size: 13px;
+    color: #94a3b8;
+    margin: 10px 12px 20px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #475569;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.sidebar nav a:hover {
+    background: #eaf0ff;
+    color: #2563eb;
+}
+
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+
+/* SECTION HEADINGS */
+
+section {
+    margin-bottom: 35px;
+    scroll-margin-top: 20px;
+}
+
+section h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+
+/* DASHBOARD CARDS */
+
+.cards {
+    display: grid;
+
+    grid-template-columns:
+    repeat(auto-fit, minmax(200px, 1fr));
+
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+
+    border: 1px solid #e5e7eb;
+
+    box-shadow: 0 3px 12px
+    rgba(0, 0, 0, 0.04);
+
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card h3 {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.card p {
+    font-size: 25px;
+    font-weight: bold;
+    color: #2563eb;
+    overflow-wrap: anywhere;
+}
+
+
+/* FORMS */
+
+.form-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+
+    border: 1px solid #e5e7eb;
+
+    box-shadow: 0 3px 12px
+    rgba(0, 0, 0, 0.04);
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+input,
+select {
+    flex: 1;
+    min-width: 180px;
+    padding: 13px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px
+    rgba(37, 99, 235, 0.1);
+}
+
+
+/* BUTTONS */
+
+button {
+    padding: 13px 20px;
+
+    background: #2563eb;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+
+/* TRANSACTION RECORDS */
+
+.record {
+    padding: 16px;
+    margin-top: 12px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.record span {
+    overflow-wrap: anywhere;
+}
+
+.record button {
+    background: #dc3545;
+}
+
+.record button:hover {
+    background: #b02a37;
+}
+
+
+/* ALERTS */
+
+#alertMessage {
+    background: #eff6ff;
+    color: #1d4ed8;
+
+    padding: 16px;
+    border-radius: 8px;
+
+    font-weight: bold;
+}
+
+
+/* ANALYTICS AND REPORTS */
+
+#analytics p,
+#report p {
+    padding: 13px;
+    margin: 10px 0;
+
+    background: #f8fafc;
+    border-radius: 7px;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 800px) {
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar nav a {
+        background: #f1f5f9;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .top-header {
+        padding: 20px;
+    }
+
+    .top-header h1 {
+        font-size: 22px;
+    }
+
+    .main-content {
+        padding: 12px;
+    }
+
+    .form-section {
+        padding: 17px;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    input,
+    select,
+    form button {
+        width: 100%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* MONTH SELECTOR */
+
+.month-selector {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.month-selector label {
+    font-weight: bold;
+    color: #475569;
+}
+
+.month-selector input {
+    max-width: 220px;
+    background: white;
+}
+
+
+/* CALENDAR */
+
+.calendar-description {
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.calendar-heading {
+    text-align: center;
+    font-weight: bold;
+    padding: 12px 2px;
+    color: #475569;
+}
+
+.calendar-day {
+    min-height: 100px;
+    padding: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.calendar-day.today {
+    border: 2px solid #2563eb;
+}
+
+.calendar-day.empty {
+    background: transparent;
+    border: none;
+}
+
+.calendar-day strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.calendar-income {
+    color: #15803d;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.calendar-expense {
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+
+/* TRANSACTION MANAGEMENT */
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 16px;
+    margin: 12px 0;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+}
+
+.transaction-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.transaction-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.edit-button {
+    background: #0d9488;
+}
+
+.edit-button:hover {
+    background: #0f766e;
+}
+
+.delete-button {
+    background: #dc3545;
+}
+
+.delete-button:hover {
+    background: #b02a37;
+}
+
+.income-text {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.expense-text {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+
+/* MOBILE CALENDAR */
+
+@media (max-width: 600px) {
+
+    .calendar-grid {
+        gap: 3px;
+    }
+
+    .calendar-day {
+        min-height: 75px;
+        padding: 5px;
+        font-size: 12px;
+    }
+
+    .calendar-heading {
+        font-size: 11px;
+        padding: 6px 0;
+    }
+
+    .calendar-income,
+    .calendar-expense {
+        font-size: 10px;
+    }
+
+    .transaction-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+/* ANALYTICS CHARTS */
+
+.charts-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.chart-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.chart-card h3 {
+    font-size: 17px;
+    margin-bottom: 20px;
+    color: #334155;
+}
+
+.chart-wrapper {
+    position: relative;
+    width: 100%;
+    height: 300px;
+}
+
+@media (max-width: 850px) {
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .chart-card {
+        padding: 15px;
+    }
+
+    .chart-wrapper {
+        height: 250px;
+    }
+}
+/* MONTHLY BUDGET PLANNER */
+
+.budget-input-area {
+    margin: 25px 0;
+}
+
+.budget-input-area label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.budget-input-row {
+    display: flex;
+    gap: 12px;
+    max-width: 500px;
+}
+
+.budget-input-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.budget-input-row button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+.budget-input-row button:hover {
+    background: #1d4ed8;
+}
+
+.budget-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.budget-card {
+    padding: 20px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.budget-card h3 {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.budget-card p {
+    color: #1e293b;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.budget-progress-area {
+    margin-top: 30px;
+}
+
+.budget-progress-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.budget-progress-track {
+    height: 16px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#budgetProgress {
+    width: 0%;
+    height: 100%;
+    background: #22c55e;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+#budgetProgress.warning {
+    background: #f59e0b;
+}
+
+#budgetProgress.exceeded {
+    background: #ef4444;
+}
+
+#budgetMessage {
+    margin-top: 12px;
+    color: #475569;
+}
+
+@media (max-width: 650px) {
+    .budget-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .budget-input-row {
+        flex-direction: column;
+    }
+}
+/* DAILY SPENDING ALERTS */
+
+.daily-safe {
+    color: #16a34a;
+}
+
+.daily-warning {
+    color: #d97706;
+}
+
+.daily-exceeded {
+    color: #dc2626;
+}
+
+#dailyBudgetMessage,
+#todaySpendingMessage {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+}
+/* CSV EXPORT BUTTON */
+
+.export-button {
+    background: #16a34a;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 15px 0 20px;
+}
+
+.export-button:hover {
+    background: #15803d;
+}
+/* DARK MODE TOGGLE BUTTON */
+
+.theme-toggle {
+    padding: 10px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* DARK THEME */
+
+body.dark-mode {
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+body.dark-mode .sidebar,
+body.dark-mode .form-section,
+body.dark-mode .card,
+body.dark-mode .budget-card,
+body.dark-mode .chart-card {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode p,
+body.dark-mode label {
+    color: #e2e8f0;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+body.dark-mode .transaction-item,
+body.dark-mode .budget-progress-track {
+    background: #334155;
+}
+
+body.dark-mode .theme-toggle {
+    background: #334155;
+    color: #f8fafc;
+    border-color: #475569;
+}
+
+body.dark-mode .calendar-day {
+    background: #1e293b;
+    border-color: #475569;
+}
+
+body.dark-mode .calendar-day.empty {
+    background: #0f172a;
+}
+
+body.dark-mode .calendar-day.today {
+    border-color: #60a5fa;
+}
+
+body.dark-mode .chart-card h3,
+body.dark-mode .transaction-details,
+body.dark-mode .calendar-heading {
+    color: #e2e8f0;
+}
+
+/* Smooth theme transition */
+
+body,
+.sidebar,
+.form-section,
+.card,
+.chart-card,
+.budget-card {
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+/* MOBILE NAVIGATION */
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+.sidebar-overlay {
+    display: none;
+}
+
+/* TABLETS AND MOBILE PHONES */
+
+@media (max-width: 768px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .top-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        position: relative;
+        z-index: 1002;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 260px;
+        max-width: 85%;
+        height: 100vh;
+        overflow-y: auto;
+        z-index: 1001;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+    }
+
+    body.sidebar-open .sidebar-overlay {
+        display: block;
+    }
+
+    .main-content {
+        width: 100%;
+        margin-left: 0;
+        padding: 20px 15px;
+    }
+
+    .budget-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+
+    .form-section {
+        padding: 18px;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+        max-width: 100%;
+    }
+}
+
+/* SMALL MOBILE PHONES */
+
+@media (max-width: 480px) {
+
+    .top-header {
+        padding: 12px;
+    }
+
+    .main-content {
+        padding: 15px 10px;
+    }
+
+    .form-section {
+        padding: 14px;
+    }
+
+    .calendar-day {
+        min-height: 65px;
+        padding: 4px;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .calendar-grid {
+        gap: 3px;
+    }
+
+    .transaction-item {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .transaction-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .chart-wrapper {
+        height: 250px;
+    }
+}
+/* FIX DARK MODE BUTTON POSITION */
+
+.top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.theme-toggle {
+    flex-shrink: 0;
+    margin-left: auto;
+    position: relative;
+    z-index: 1003;
+}
+
+@media (max-width: 768px) {
+    .top-header {
+        flex-wrap: wrap;
+    }
+
+    .theme-toggle {
+        margin-left: auto;
+    }
+}
+/* FORM VALIDATION AND ERROR MESSAGES */
+
+.form-error {
+    color: #dc2626;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 7px;
+    padding: 10px 12px;
+    margin: 12px 0;
+    font-size: 14px;
+    display: none;
+}
+
+.form-error.show {
+    display: block;
+}
+
+.input-error {
+    border: 1px solid #dc2626 !important;
+    outline: 1px solid #dc2626;
+}
+
+body.dark-mode .form-error {
+    background: #451a1a;
+    color: #fca5a5;
+    border-color: #7f1d1d;
+}
+/* TRANSACTION SEARCH AND FILTERS */
+
+.transaction-filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.transaction-filters input,
+.transaction-filters select {
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.transaction-filters input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.transaction-filters button {
+    padding: 11px 16px;
+    background: #475569;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.transaction-filters button:hover {
+    background: #334155;
+}
+
+@media (max-width: 600px) {
+    .transaction-filters {
+        flex-direction: column;
+    }
+
+    .transaction-filters input,
+    .transaction-filters select,
+    .transaction-filters button {
+        width: 100%;
+    }
+}
+/* BACKUP AND RESTORE */
+
+.section-description {
+    color: #64748b;
+    margin: 10px 0 25px;
+}
+
+.backup-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.backup-card h3 {
+    margin-bottom: 10px;
+    color: #1e293b;
+}
+
+.backup-card p {
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.backup-card input {
+    display: block;
+    margin-bottom: 15px;
+    max-width: 100%;
+}
+
+.backup-card button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 18px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.backup-card button:hover {
+    background: #1d4ed8;
+}
+
+#backupMessage {
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+body.dark-mode .backup-card {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode .backup-card h3 {
+    color: #f1f5f9;
+}
+
+body.dark-mode .backup-card p {
+    color: #cbd5e1;
+}
+/* =====================================
+   STEP 23.1 - KEYBOARD ACCESSIBILITY
+===================================== */
+
+/* Skip navigation link */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 15px;
+    z-index: 9999;
+    background: #1d4ed8;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    top: 15px;
+}
+
+/* Visible keyboard focus */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* =====================================
+   STEP 23.2 - UI POLISH
+===================================== */
+
+/* BUTTON IMPROVEMENTS */
+
+button {
+    font-family: inherit;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+button:not(:disabled):hover {
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* FORM SECTION IMPROVEMENTS */
+
+.form-section {
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.form-section h2 {
+    color: #1e293b;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+/* FORM INPUT IMPROVEMENTS */
+
+input,
+select,
+textarea {
+    font-family: inherit;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* DASHBOARD CARD IMPROVEMENTS */
+
+.dashboard-card {
+    border-radius: 12px;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* TRANSACTION CARD IMPROVEMENTS */
+
+.transaction-item {
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+    transition: box-shadow 0.2s ease;
+}
+
+.transaction-item:hover {
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+}
+
+/* SECTION SPACING */
+
+.main-content {
+    line-height: 1.6;
+}
+
+.main-content h2,
+.main-content h3 {
+    line-height: 1.4;
+}
+
+/* RESPONSIVE IMPROVEMENTS */
+
+@media (max-width: 768px) {
+
+    .form-section {
+        padding: 18px;
+        margin-bottom: 18px;
+    }
+
+    .form-section h2 {
+        font-size: 19px;
+    }
+
+    .transaction-item {
+        padding: 13px;
+    }
+
+    button {
+        min-height: 40px;
+    }
+
+}
+
+/* DARK MODE IMPROVEMENTS */
+
+body.dark-mode .form-section {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode .form-section h2 {
+    color: #f1f5f9;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background: #0f172a;
+    color: #f1f5f9;
+    border-color: #475569;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: #94a3b8;
+}
+
+body.dark-mode .transaction-item {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode .dashboard-card:hover,
+body.dark-mode .transaction-item:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+}
+/* =====================================
+   STEP 23.3 - MOBILE RESPONSIVENESS
+===================================== */
+
+/* Tablets and smaller screens */
+
+@media (max-width: 992px) {
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .dashboard-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Mobile screens */
+
+@media (max-width: 768px) {
+
+    .main-content {
+        width: 100%;
+        padding: 15px;
+        margin-left: 0;
+    }
+
+    .top-header {
+        padding: 12px 15px;
+        gap: 10px;
+    }
+
+    .top-header h1 {
+        font-size: 19px;
+    }
+
+    .dashboard-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .form-section {
+        padding: 16px;
+        margin-bottom: 18px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .transaction-filters {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .transaction-filters input,
+    .transaction-filters select,
+    .transaction-filters button {
+        width: 100%;
+    }
+
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .calendar-grid {
+        gap: 4px;
+    }
+
+    .calendar-day {
+        min-height: 65px;
+        padding: 4px;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .transaction-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .transaction-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    button {
+        max-width: 100%;
+    }
+
+}
+
+/* Very small mobile screens */
+
+@media (max-width: 480px) {
+
+    .top-header h1 {
+        font-size: 16px;
+    }
+
+    .theme-toggle {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .main-content {
+        padding: 10px;
+    }
+
+    .form-section h2 {
+        font-size: 18px;
+    }
+
+    .calendar-day {
+        min-height: 50px;
+        font-size: 10px;
+    }
+
+    .calendar-heading {
+        font-size: 12px;
+    }
+
+    .backup-card {
+        padding: 15px;
+    }
+
+}
+/* =====================================
+   STEP 23.4 - ACCESSIBILITY IMPROVEMENTS
+===================================== */
+
+/* Improve general readability */
+
+body {
+    line-height: 1.6;
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* Make form labels clear */
+
+label {
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+/* Improve button readability */
+
+button {
+    font-weight: 600;
+}
+
+/* Improve link visibility */
+
+a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+/* Make error messages visible */
+
+.form-error {
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+body.dark-mode .form-error {
+    color: #fca5a5;
+}
+
+/* Improve dark mode readability */
+
+body.dark-mode p {
+    color: #cbd5e1;
+}
+
+body.dark-mode label {
+    color: #f1f5f9;
+}
+
+/* Ensure interactive elements have visible focus */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* Respect user font-size preferences */
+
+@media (max-width: 480px) {
+    body {
+        font-size: 15px;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+        font-size: 16px;
+    }
+}
